@@ -8,6 +8,7 @@ This project demonstrates the basics of BullMQ with:
 
 - **Express API** - Creates and manages background jobs
 - **BullMQ Worker** - Processes jobs in the background
+- **Bull Board** - Web UI for monitoring queues and jobs
 - **Redis** - Message broker for job queuing
 - **Docker Compose** - Containerized setup for easy development
 
@@ -17,7 +18,10 @@ This project demonstrates the basics of BullMQ with:
 ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
 │   Express   │───▶│    Redis    │◀───│ BullMQ      │
 │   (API)     │    │ (Queue)     │    │ (Worker)    │
-└─────────────┘    └─────────────┘    └─────────────┘
+│             │    │             │    │             │
+│ Bull Board  │────┘             │    │             │
+│ (Admin UI)  │                  │    │             │
+└─────────────┘                  └─────────────────┘
 ```
 
 ## Quick Start
@@ -62,6 +66,10 @@ This project demonstrates the basics of BullMQ with:
 
    Returns: `"Healthy"`
 
+   **Monitor jobs (Bull Board):**
+
+   Open http://localhost:3000/admin/queues in your browser to view the queue dashboard.
+
 ## Job Processing
 
 The BullMQ worker:
@@ -79,6 +87,7 @@ The BullMQ worker:
 | `/add-job`           | GET    | Add job to queue (async)               |
 | `/job-status/:jobId` | GET    | Check job status and result            |
 | `/add-job-and-wait`  | GET    | Add job and wait for completion (sync) |
+| `/admin/queues`      | GET    | Bull Board web UI for queue monitoring |
 
 ## Job States
 
@@ -93,6 +102,7 @@ The BullMQ worker:
 - **Hot reload**: Both Express and BullMQ containers have volume mounts for development
 - **Logs**: Watch job processing in real-time with `docker-compose logs -f bullmq`
 - **Redis CLI**: Access Redis directly with `docker-compose exec redis redis-cli`
+- **Queue monitoring**: Use Bull Board at http://localhost:3000/admin/queues for visual job tracking
 
 ## Files Structure
 
@@ -112,7 +122,8 @@ The BullMQ worker:
 This setup demonstrates:
 
 - ✅ Basic job creation and processing
-- ✅ Job status monitoring
+- ✅ Job status monitoring via API
+- ✅ Visual queue monitoring with Bull Board
 - ✅ Synchronous job execution
 - ✅ Error handling and timeouts
 - ✅ Containerized development environment
