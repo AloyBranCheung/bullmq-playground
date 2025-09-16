@@ -8,7 +8,18 @@ const worker = new Worker(
   async (job) => {
     // Will print { foo: 'bar'} for the first job
     // and { qux: 'baz' } for the second.
-    console.log(job.data);
+    console.log(`Processing job ${job.id}:`, job.data);
+
+    // Simulate some work
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+
+    // Return meaningful data
+    return {
+      processed: true,
+      input: job.data,
+      timestamp: new Date().toISOString(),
+      message: `Successfully processed ${JSON.stringify(job.data)}`,
+    };
   },
   { connection }
 );
