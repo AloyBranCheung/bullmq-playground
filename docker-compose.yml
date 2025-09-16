@@ -10,6 +10,8 @@ services:
     volumes:
       - ./bullmq:/app
       - /app/node_modules
+    deploy:
+      replicas: 2
 
   redis:
     image: redis:latest

@@ -65,6 +65,7 @@ app.get("/job-status/:jobId", async (req, res) => {
 // Add job and wait for completion
 app.get("/add-job-and-wait", async (req, res) => {
   try {
+    await addJobs();
     const job = await myQueue.add("myJobName", { foo: "bar" });
 
     // Wait for the job to complete (with timeout)
