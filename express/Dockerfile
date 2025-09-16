@@ -8,7 +8,7 @@ COPY package*.json ./
 # Install dependencies
 RUN npm install
 
-# Copy the bullmq application code
+# Copy the express application code
 COPY express/ ./
 
 # Expose port if needed (optional)

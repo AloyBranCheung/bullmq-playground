@@ -13,7 +13,6 @@
   "dependencies": {
     "@bull-board/api": "^6.12.7",
     "@bull-board/express": "^6.12.7",
-    "bull": "^4.16.5",
     "bullmq": "^5.58.5",
     "express": "^5.1.0",
     "ioredis": "^5.4.1",
