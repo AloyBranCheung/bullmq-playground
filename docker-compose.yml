@@ -34,6 +34,17 @@ services:
       - ./express:/app
       - /app/node_modules
 
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    ports:
+      - 8081:8081
+    networks:
+      - bullmq-network
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+
 networks:
   bullmq-network:
     driver: bridge
