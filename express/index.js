@@ -1,14 +1,32 @@
 import express from "express";
 import { Queue, QueueEvents } from "bullmq";
+import { createBullBoard } from "@bull-board/api";
+import { BullMQAdapter } from "@bull-board/api/bullMQAdapter";
+import { ExpressAdapter } from "@bull-board/express";
 
+// Bullmq
 const myQueue = new Queue("foo", { connection: { host: "redis" } });
 const queueEvents = new QueueEvents("foo", { connection: { host: "redis" } });
 async function addJobs() {
   await myQueue.add("myJobName", { foo: "bar" });
   await myQueue.add("myJobName", { qux: "baz" });
 }
+
+// Bullboard
+const serverAdapter = new ExpressAdapter();
+serverAdapter.setBasePath("/admin/queues");
+
+createBullBoard({
+  queues: [new BullMQAdapter(myQueue, { readonly: true })],
+  serverAdapter: serverAdapter,
+});
+
+// Express
 const app = express();
 const port = 3000;
+
+// Bullboard
+app.use("/admin/queues", serverAdapter.getRouter());
 
 app.get("/health", (req, res) => {
   res.send("Healthy");
