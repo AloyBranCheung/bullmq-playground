@@ -11,7 +11,7 @@ const worker = new Worker(
     console.log(`Processing job ${job.id}:`, job.data);
 
     // Simulate some work
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    await new Promise((resolve) => setTimeout(resolve, Math.random() * 2000));
 
     // Return meaningful data
     return {
